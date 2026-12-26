@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>शेती मित्र | Sheti Mitra</title>
+<style>
+:root{--green:#176b3a;--green2:#e9f5ec;--ink:#183326;--muted:#63756a;--line:#dce8df;--bg:#f5f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#12552e,#23844a);color:white;padding:22px 18px 28px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:800}.tag{opacity:.9;font-size:13px;margin-top:4px}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:white;font-weight:650}
+.lang{background:#ffffff20;border:1px solid #ffffff70;color:white;padding:8px 10px}
+main{max-width:980px;margin:0 auto;padding:16px}.welcome{margin:16px 2px 18px}.welcome h1{font-size:22px;margin:0 0 5px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 3px 12px #143b2010}.card h2{font-size:18px;margin:0 0 12px}.wide{grid-column:1/-1}.stat{font-size:25px;font-weight:800;color:var(--green)}
+label{display:block;font-weight:650;font-size:14px;margin:11px 0 5px}input,select{width:100%;padding:11px;border:1px solid #cbdacf;border-radius:10px;background:white;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crop-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.crop{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdfb}.crop strong{display:block}.pill{display:inline-block;background:var(--green2);color:var(--green);padding:4px 9px;border-radius:30px;font-size:12px;margin-top:6px}
+.note{background:#fff8e7;border:1px solid #f0dfb5;padding:12px;border-radius:12px;color:#654b14;font-size:13px;line-height:1.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:#e9f2ec;color:var(--green)}.danger{background:#fff0ee;color:#a33}
+ul{padding-left:20px;margin:8px 0}li{margin:6px 0}.saved{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 2}}
+@media(max-width:420px){.row{grid-template-columns:1fr}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">🌱 शेती मित्र</div><div class="tag" data-i18n="tag">Smart Farming Assistant</div></div>
+ <button class="lang" id="langBtn" type="button">English</button></div>
+</header>
+<main>
+ <section class="welcome"><h1 data-i18n="welcome">नमस्कार! आपल्या शेतीचे स्वागत आहे.</h1><div class="muted" data-i18n="subtitle">पिकांची नोंद, मातीची माहिती आणि शेतीचा खर्च एकाच ठिकाणी.</div></section>
+ <section class="grid">
+  <div class="card"><div class="muted" data-i18n="cropCount">उपलब्ध पिके</div><div class="stat">04</div><div class="muted">ऊस · सोयाबीन · कापूस · गहू</div></div>
+  <div class="card"><div class="muted" data-i18n="savedCount">जतन केलेल्या नोंदी</div><div class="stat" id="recordCount">0</div><div class="muted" data-i18n="localSave">या ब्राउझरमध्ये जतन</div></div>
+  <div class="card wide">
+   <h2 data-i18n="myFarm">🚜 माझे शेत / My Farm</h2>
+   <div class="row"><div><label data-i18n="farmName">शेताचे नाव</label><input id="farmName" placeholder="उदा. घरचे शेत"></div><div><label data-i18n="area">क्षेत्र (एकर)</label><input id="area" type="number" min="0" step="0.1" placeholder="उदा. 2.5"></div></div>
+   <label data-i18n="district">जिल्हा</label><input id="district" placeholder="उदा. परभणी">
+   <div class="actions"><button id="saveFarm" data-i18n="saveFarm">शेताची माहिती जतन करा</button></div>
+  </div>
+  <div class="card">
+   <h2 data-i18n="crops">🌾 पिकांची माहिती</h2>
+   <div class="crop-list">
+    <div class="crop"><strong>ऊस</strong><span class="muted">Sugarcane</span></div>
+    <div class="crop"><strong>सोयाबीन</strong><span class="muted">Soybean</span></div>
+    <div class="crop"><strong>कापूस</strong><span class="muted">Cotton</span></div>
+    <div class="crop"><strong>गहू</strong><span class="muted">Wheat</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h2 data-i18n="soil">🧪 माती परीक्षण नोंद</h2>
+   <label data-i18n="crop">पीक</label><select id="soilCrop"><option>ऊस / Sugarcane</option><option>सोयाबीन / Soybean</option><option>कापूस / Cotton</option><option>गहू / Wheat</option></select>
+   <div class="row"><div><label>pH</label><input id="ph" type="number" min="0" max="14" step="0.1" placeholder="उदा. 7.2"></div><div><label data-i18n="testDate">तपासणी दिनांक</label><input id="testDate" type="date"></div></div>
+   <div class="row"><div><label data-i18n="nitrogen">नत्र (N) – अहवालातील मूल्य</label><input id="n" type="number" placeholder="N"></div><div><label data-i18n="phosphorus">स्फुरद (P) – अहवालातील मूल्य</label><input id="p" type="number" placeholder="P"></div></div>
+   <label data-i18n="potassium">पालाश (K) – अहवालातील मूल्य</label><input id="k" type="number" placeholder="K">
+   <div class="actions"><button id="saveSoil" data-i18n="saveSoil">माती अहवाल जतन करा</button></div>
+   <p class="muted" data-i18n="units">मूल्ये प्रयोगशाळेच्या अहवालातील एककांसह नोंदवा.</p>
+  </div>
+  <div class="card">
+   <h2 data-i18n="cost">💰 शेती खर्च कॅल्क्युलेटर</h2>
+   <label data-i18n="expenseName">खर्चाचे कारण</label><input id="expenseName" placeholder="उदा. मजुरी / Labour">
+   <label data-i18n="amount">रक्कम (₹)</label><input id="amount" type="number" min="0" placeholder="0">
+   <div class="actions"><button id="addExpense" data-i18n="addExpense">खर्च जोडा</button></div>
+   <div class="muted" data-i18n="totalExpense">एकूण नोंदवलेला खर्च</div><div class="stat" id="total">₹0</div>
+  </div>
+  <div class="card wide">
+   <h2 data-i18n="fert">🧴 खत मार्गदर्शन</h2>
+   <p data-i18n="fertText">योग्य खत आणि मात्रा ठरवण्यासाठी माती परीक्षण, पीक, वाण, पिकाची अवस्था, पाणी आणि स्थानिक शिफारस आवश्यक असते.</p>
+   <div class="note" data-i18n="safety">सुरक्षा सूचना: ही आवृत्ती खताची ठराविक मात्रा किंवा कीटकनाशक डोस देत नाही. माती परीक्षण अहवालासह कृषी अधिकारी / कृषी विद्यापीठाच्या तज्ज्ञांचा सल्ला घ्या. अप्रमाणित सल्ल्यावरून खते मिसळू किंवा वापरू नका.</div>
+  </div>
+  <div class="card wide">
+   <h2 data-i18n="records">📒 जतन केलेल्या नोंदी</h2><div id="records" class="muted" data-i18n="noRecords">अजून नोंदी नाहीत.</div>
+   <div class="actions"><button class="secondary" id="export" data-i18n="export">नोंदी डाउनलोड करा (JSON)</button><button class="danger" id="clear" data-i18n="clear">या डिव्हाइसवरील नोंदी पुसा</button></div>
+  </div>
+ </section>
+</main>
+<footer>Sheti Mitra • Prototype v1.0 • Data stays in this browser on this device.</footer>
+<script>
+const translations={
+en:{tag:"Smart Farming Assistant",welcome:"Welcome to your farm.",subtitle:"Keep crop records, soil information and farm expenses in one place.",cropCount:"Available crops",savedCount:"Saved records",localSave:"Saved in this browser",myFarm:"🚜 My Farm",farmName:"Farm name",area:"Area (acres)",district:"District",saveFarm:"Save farm details",crops:"🌾 Crops",soil:"🧪 Soil test record",crop:"Crop",testDate:"Test date",nitrogen:"Nitrogen (N) – report value",phosphorus:"Phosphorus (P) – report value",potassium:"Potassium (K) – report value",saveSoil:"Save soil report",units:"Enter values with the units shown on your laboratory report.",cost:"💰 Farm expense calculator",expenseName:"Expense description",amount:"Amount (₹)",addExpense:"Add expense",totalExpense:"Total recorded expenses",fert:"🧴 Fertilizer guidance",fertText:"Fertilizer choice and quantity depend on soil-test results, crop, variety, crop stage, irrigation and local recommendations.",safety:"Safety: This version does not prescribe fertilizer quantities or pesticide doses. Take your soil report to a qualified agricultural officer or university expert. Do not mix or apply products based on unverified advice.",records:"📒 Saved records",noRecords:"No records yet.",export:"Download records (JSON)",clear:"Delete records on this device",farmSaved:"Farm details saved.",soilSaved:"Soil report saved.",expenseSaved:"Expense added.",confirmClear:"Delete all locally saved records?",deleted:"Local records deleted."},
+mr:{tag:"स्मार्ट शेती सहाय्यक",welcome:"नमस्कार! आपल्या शेतीचे स्वागत आहे.",subtitle:"पिकांची नोंद, मातीची माहिती आणि शेतीचा खर्च एकाच ठिकाणी.",cropCount:"उपलब्ध पिके",savedCount:"जतन केलेल्या नोंदी",localSave:"या ब्राउझरमध्ये जतन",myFarm:"🚜 माझे शेत / My Farm",farmName:"शेताचे नाव",area:"क्षेत्र (एकर)",district:"जिल्हा",saveFarm:"शेताची माहिती जतन करा",crops:"🌾 पिकांची माहिती",soil:"🧪 माती परीक्षण नोंद",crop:"पीक",testDate:"तपासणी दिनांक",nitrogen:"नत्र (N) – अहवालातील मूल्य",phosphorus:"स्फुरद (P) – अहवालातील मूल्य",potassium:"पालाश (K) – अहवालातील मूल्य",saveSoil:"माती अहवाल जतन करा",units:"मूल्ये प्रयोगशाळेच्या अहवालातील एककांसह नोंदवा.",cost:"💰 शेती खर्च कॅल्क्युलेटर",expenseName:"खर्चाचे कारण",amount:"रक्कम (₹)",addExpense:"खर्च जोडा",totalExpense:"एकूण नोंदवलेला खर्च",fert:"🧴 खत मार्गदर्शन",fertText:"योग्य खत आणि मात्रा ठरवण्यासाठी माती परीक्षण, पीक, वाण, पिकाची अवस्था, पाणी आणि स्थानिक शिफारस आवश्यक असते.",safety:"सुरक्षा सूचना: ही आवृत्ती खताची ठराविक मात्रा किंवा कीटकनाशक डोस देत नाही. माती परीक्षण अहवालासह कृषी अधिकारी / कृषी विद्यापीठाच्या तज्ज्ञांचा सल्ला घ्या. अप्रमाणित सल्ल्यावरून खते मिसळू किंवा वापरू नका.",records:"📒 जतन केलेल्या नोंदी",noRecords:"अजून नोंदी नाहीत.",export:"नोंदी डाउनलोड करा (JSON)",clear:"या डिव्हाइसवरील नोंदी पुसा",farmSaved:"शेताची माहिती जतन झाली.",soilSaved:"माती अहवाल जतन झाला.",expenseSaved:"खर्च जोडला.",confirmClear:"या डिव्हाइसवरील सर्व नोंदी पुसायच्या?",deleted:"स्थानिक नोंदी पुसल्या."}
+};
+let lang="mr", data=JSON.parse(localStorage.getItem("shetiMitraData")||'{"farm":null,"soil":[],"expenses":[]}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("shetiMitraData",JSON.stringify(data));render()}
+function msg(key){alert(translations[lang][key])}
+function render(){
+ const count=(data.farm?1:0)+data.soil.length+data.expenses.length;
+ $("recordCount").textContent=count;
+ $("total").textContent="₹"+data.expenses.reduce((s,x)=>s+Number(x.amount||0),0).toLocaleString("en-IN");
+ const entries=[];
+ if(data.farm)entries.push(`<div class="saved">🚜 ${esc(data.farm.name||"Farm")} • ${esc(data.farm.area||"—")} acres • ${esc(data.farm.district||"—")}</div>`);
+ data.soil.forEach(x=>entries.push(`<div class="saved">🧪 ${esc(x.crop)} • pH ${esc(x.ph||"—")} • ${esc(x.date||"")}</div>`));
+ data.expenses.forEach(x=>entries.push(`<div class="saved">💰 ${esc(x.name)} • ₹${Number(x.amount).toLocaleString("en-IN")}</div>`));
+ $("records").innerHTML=entries.length?entries.join(""):translations[lang].noRecords;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setLang(next){lang=next;document.documentElement.lang=next;$("langBtn").textContent=next==="mr"?"English":"मराठी";document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;if(translations[next][k])el.textContent=translations[next][k]});render()}
+$("langBtn").onclick=()=>setLang(lang==="mr"?"en":"mr");
+$("saveFarm").onclick=()=>{data.farm={name:$("farmName").value,area:$("area").value,district:$("district").value};save();msg("farmSaved")};
+$("saveSoil").onclick=()=>{data.soil.push({crop:$("soilCrop").value,ph:$("ph").value,n:$("n").value,p:$("p").value,k:$("k").value,date:$("testDate").value});save();msg("soilSaved")};
+$("addExpense").onclick=()=>{let amount=Number($("amount").value);if(!amount||amount<0){alert("Enter a valid amount");return}data.expenses.push({name:$("expenseName").value||"Farm expense",amount});$("amount").value="";$("expenseName").value="";save();msg("expenseSaved")};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sheti-mitra-records.json";a.click();URL.revokeObjectURL(a.href)};
+$("clear").onclick=()=>{if(confirm(translations[lang].confirmClear)){data={farm:null,soil:[],expenses:[]};save();msg("deleted")}};
+setLang("mr");
+</script>
+</body>
+</html>
